@@ -71,9 +71,8 @@ def current_farmer() -> Farmer:
     A real app resolves the caller here instead, from a session cookie or a token checked with an
     auth service, and no other code changes. Identity never comes from the request body.
     """
+   # Put the real authentication integration here
 
-    # Authentication logic integration here.
-    
     settings = get_settings()
     return Farmer(id=settings.farmer_id, name=settings.farmer_name)
 
@@ -90,8 +89,8 @@ def build_chat_service(
         settings: Application settings.
         fieldsat: The tools and instructions loaded from the FieldSat MCP server.
         checkpointer: Saves each thread's state, in Postgres.
-        store: Each farmer's long-term memory, thread index and turns, in Postgres.
-        threads: Records each turn. Shares the store.
+        store: What the orchestrator remembers about each farmer, such as their field, in Postgres.
+        threads: Records each turn, in AgriVibe's own tables.
 
     Returns:
         The service behind POST /chat.
